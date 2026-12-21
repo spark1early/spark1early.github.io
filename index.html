@@ -265,6 +265,14 @@ section.sec{padding:clamp(90px,11vw,150px) 0;position:relative}
 .tool .btns{margin-top:auto}
 .heat{border:1px solid rgba(227,32,27,.45);background:rgba(227,32,27,.07);padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:18px;color:var(--fg)}
 .heat b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:4px;font-weight:500}
+.game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border:1px solid var(--line);background:var(--card);margin-top:20px;overflow:hidden}
+.game-shot{position:relative;min-height:320px;background:#000}
+.game-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.game:hover .game-shot img{transform:scale(1.04)}
+.game-body{padding:clamp(26px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center}
+.game-body h4{font-family:var(--display);font-weight:400;font-size:clamp(50px,5.5vw,72px);line-height:.9;margin:16px 0 4px}
+.game-body .sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#ff7a1a;text-transform:uppercase;margin-bottom:16px}
+.game-body p{color:var(--fg2);font-size:15px;margin-bottom:22px}
 .pipeline{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pl{border:1px solid var(--line);padding:24px 26px}
 .pl h4{font-family:var(--display);font-weight:400;font-size:32px;line-height:1;margin:14px 0 8px}
@@ -336,7 +344,7 @@ a.row:hover{background:var(--card)}
 .rsvp-f a{color:var(--red)}
 
 /* CONTACT */
-.contact-big{font-family:var(--display);font-weight:400;font-size:min(8.6vw,116px);line-height:.9;text-decoration:none;display:inline-block;transition:color .3s;white-space:nowrap}
+.contact-big{font-family:var(--display);font-weight:400;font-size:min(6.4vw,86px);line-height:.9;text-decoration:none;display:inline-block;transition:color .3s;white-space:nowrap}
 .contact-big:hover{color:var(--red)}
 .socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
 .so{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s}
@@ -370,7 +378,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
 @media (max-width:820px){
   .hero{padding-top:44px;min-height:0}
   #wave{opacity:.4}
-  .hero-grid,.music-feature,.sgeg-in,.biff,.store-top,.art-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.music-feature,.sgeg-in,.biff,.game,.store-top,.art-grid{grid-template-columns:minmax(0,1fr)}
   .drop{transform:none;max-width:560px}
   .scrollcue{display:none}
   .sec-head{grid-template-columns:minmax(0,1fr)}
@@ -460,7 +468,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
         <div class="stat"><b>20<i>+</i></b><span>Years producing</span></div>
         <div class="stat"><b>5<i>+</i></b><span>Network placements</span></div>
         <div class="stat"><b>3</b><span>Albums out</span></div>
-        <div class="stat"><b>4</b><span>Apps live</span></div>
+        <div class="stat"><b>5</b><span>Apps &amp; games live</span></div>
       </div>
     </div>
     <button class="drop reveal d2" data-yt="jv_EWzwr3Fw" aria-label="Play Crows (Official Lyric Video)">
@@ -486,14 +494,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
 <section class="sec" id="craft">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><p class="eyebrow">The Craft</p><h2 class="sec-title">ONE PERSON.<br><em>FOUR</em> DISCIPLINES.</h2></div>
+      <div class="reveal"><p class="eyebrow">The Craft</p><h2 class="sec-title"><em>FOUR</em> DISCIPLINES.</h2></div>
       <div class="sec-num">00</div>
     </div>
     <div class="craft">
       <div class="cr reveal"><span class="ic">01 / ♪</span><h3>PRODUCER</h3><p>East Coast hip-hop, R&amp;B and trap. Twenty years of building sounds from scratch. Sync placements on five major networks. Collaborations with artists who mean something.</p><div class="tags"><span>Hip-Hop</span><span>R&amp;B</span><span>Trap</span><span>Sync Licensing</span></div></div>
       <div class="cr reveal d1"><span class="ic">02 / ◈</span><h3>DESIGNER</h3><p>Visual Communications degree. Adobe Suite since before most people knew what it was. Album covers, brand identity and visual storytelling, built with intention, not templates.</p><div class="tags"><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>MidJourney</span></div></div>
       <div class="cr reveal d2"><span class="ic">03 / ▶</span><h3>EDITOR</h3><p>Music videos, content, short-form and now a sketch show. Cut with Descript and CapCut, AI-assisted where it helps. Always learning the next tool.</p><div class="tags"><span>Descript</span><span>CapCut</span><span>Seedance 2.0</span><span>Higgsfield</span></div></div>
-      <div class="cr reveal d3"><span class="ic">04 / ⬡</span><h3>BUILDER</h3><p>Apps, browser extensions and tools, shipped without a dev team or an agency. BIFF, FlowRead, Pool Scanner and Mobile Trapper are all live. Just imagination and the right tools.</p><div class="tags"><span>Claude</span><span>Claude Code</span><span>AI Agents</span><span>Automation</span></div></div>
+      <div class="cr reveal d3"><span class="ic">04 / ⬡</span><h3>BUILDER</h3><p>Apps, browser extensions and tools, shipped without a dev team or an agency. BIFF, FlowRead, Pool Scanner, Mobile Trapper and the UFES game are all live. Just imagination and the right tools.</p><div class="tags"><span>Claude</span><span>Claude Code</span><span>AI Agents</span><span>Automation</span></div></div>
     </div>
   </div>
 </section>
@@ -575,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
 <section class="sec" id="lab" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><p class="eyebrow">03 — The Lab</p><h2 class="sec-title">LIVE &amp; <em>IN PROGRESS</em></h2><p class="sec-intro">Apps and tools I've built and shipped. Four are live right now, and you can start every one of them free.</p></div>
+      <div class="reveal"><p class="eyebrow">03 — The Lab</p><h2 class="sec-title">LIVE &amp; <em>IN PROGRESS</em></h2><p class="sec-intro">Apps and tools I've built and shipped. Five are live right now, and you can start every one of them free.</p></div>
       <div class="sec-num">03</div>
     </div>
 
@@ -619,8 +627,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
           <div class="tool-top"><span class="state">Live</span><span>Pro $4.99/mo</span></div>
           <h4>FLOWREAD</h4>
           <p>Speed reading with music that follows your pace. One word at a time, tempo locked to your reading speed. Free with Lo-Fi up to 400 WPM. Pro opens all 6 genres and removes the cap.</p>
-          <p class="where">Chrome Web Store, or in your browser.</p>
-          <div class="btns"><a href="https://chromewebstore.google.com/detail/elbbmcgmofacmlbcfjgiedpciehdnice" target="_blank" rel="noopener" class="btn btn-red btn-sm">Add to Chrome</a><a href="/tools/flowread.html" class="btn btn-line btn-sm">Web version</a></div>
+          <p class="where">Get it free on the Chrome Web Store.</p>
+          <div class="btns"><a href="https://chromewebstore.google.com/detail/elbbmcgmofacmlbcfjgiedpciehdnice" target="_blank" rel="noopener" class="btn btn-red btn-sm">Add to Chrome</a></div>
         </div>
       </article>
       <!-- POOL SCANNER -->
@@ -647,6 +655,18 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
         </div>
       </article>
     </div>
+
+    <!-- UFES -->
+    <article class="game reveal" id="ufes">
+      <a class="game-shot" href="https://ufes-boston.folksythrush9.chatgpt.site/" target="_blank" rel="noopener"><img src="/assets/ufes.webp" alt="UFES title screen: three armed raiders in front of the Boston skyline at sunset" loading="lazy" width="960" height="540"><span class="chip-free">FREE</span></a>
+      <div class="game-body">
+        <span class="state gold">Playable alpha · v0.4.6</span>
+        <h4>UFES</h4>
+        <p class="sub">Urban Faction Extraction Shooter</p>
+        <p>Drop into Boston, grab the loot and get out alive. Play online in your browser and invite friends into the same raid. It's an early alpha, so expect it to change as I build.</p>
+        <div class="btns"><a href="https://ufes-boston.folksythrush9.chatgpt.site/" target="_blank" rel="noopener" class="btn btn-red btn-sm">Play free</a><a href="https://ufes-boston.folksythrush9.chatgpt.site/field-guide" target="_blank" rel="noopener" class="btn btn-line btn-sm">Roadmap</a></div>
+      </div>
+    </article>
 
     <div class="pipeline">
       <div class="pl reveal"><span class="state next">Next up</span><h4>CODE SWITCHER</h4><p>Live voice translation for video calls, so everybody in the room can talk the way they talk. Not built yet.</p></div>
@@ -722,7 +742,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
       <div class="sv reveal d2"><h3>BUNDLE</h3><span class="amt">$800–1200 <small>/mo</small></span><p>Both tracks at a loyalty rate. For the musician who runs a business or the business owner who also creates.</p></div>
       <div class="sv reveal d3"><h3>PRODUCT BUILD</h3><span class="amt">$1500–5000 <small>/project</small></span><p>You have an idea. I build it with AI. Concept to working prototype, no dev team or agency needed.</p></div>
     </div>
-    <div class="free-talk reveal"><b>FIRST CONVERSATION IS FREE.</b><a href="mailto:bspear.music@gmail.com" class="btn btn-red">Start the conversation →</a></div>
+    <div class="free-talk reveal"><b>FIRST CONVERSATION IS FREE.</b><a href="mailto:spark1earlyproduction@gmail.com" class="btn btn-red">Start the conversation →</a></div>
   </div>
 </section>
 
@@ -752,7 +772,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
           <div class="sp"><button data-wpm="250" class="on">250</button><button data-wpm="350">350</button><button data-wpm="500">500</button></div>
           <span class="lab">WPM</span>
         </div>
-        <p class="rsvp-f">One word at a time, eyes never move. The full tool adds music that locks to your pace. <a href="/tools/flowread.html">Open FlowRead →</a></p>
+        <p class="rsvp-f">One word at a time, eyes never move. The Chrome extension adds music that locks to your pace. <a href="https://chromewebstore.google.com/detail/elbbmcgmofacmlbcfjgiedpciehdnice" target="_blank" rel="noopener">Add FlowRead to Chrome →</a></p>
       </aside>
     </div>
   </div>
@@ -763,20 +783,20 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px}
   <div class="wrap">
     <p class="eyebrow reveal">07 — Let's Talk</p>
     <p class="sec-intro reveal" style="margin-bottom:18px">Independent artist. AI consultant. Builder. If you want to connect, collaborate or work together, the first conversation is free.</p>
-    <a class="contact-big reveal d1" href="mailto:bspear.music@gmail.com">BSPEAR.MUSIC<span style="color:var(--red)">@</span>GMAIL.COM</a>
+    <a class="contact-big reveal d1" href="mailto:spark1earlyproduction@gmail.com">SPARK1EARLYPRODUCTION<span style="color:var(--red)">@</span>GMAIL.COM</a>
     <div class="socials">
       <a class="so" href="https://www.youtube.com/@officialspark1early" target="_blank" rel="noopener"><span><b>YouTube</b><span>@officialspark1early</span></span><i>↗</i></a>
       <a class="so" href="https://www.instagram.com/spark1early" target="_blank" rel="noopener"><span><b>Instagram</b><span>@spark1early</span></span><i>↗</i></a>
       <a class="so" href="https://www.tiktok.com/@spark1early" target="_blank" rel="noopener"><span><b>TikTok</b><span>@spark1early</span></span><i>↗</i></a>
       <a class="so" href="https://www.threads.net/@spark1early" target="_blank" rel="noopener"><span><b>Threads</b><span>@spark1early</span></span><i>↗</i></a>
       <a class="so" href="https://spark1early.bandcamp.com" target="_blank" rel="noopener"><span><b>Bandcamp</b><span>spark1early</span></span><i>↗</i></a>
-      <a class="so" href="https://www.linkedin.com/in/bakari-spear-852a613ba/" target="_blank" rel="noopener"><span><b>LinkedIn</b><span>Bakari Spear</span></span><i>↗</i></a>
+      <a class="so" href="https://www.linkedin.com/in/bakari-spear-852a613ba/" target="_blank" rel="noopener"><span><b>LinkedIn</b><span>View profile</span></span><i>↗</i></a>
       <a class="so" href="https://www.pinterest.com/s1earlylabs" target="_blank" rel="noopener"><span><b>Pinterest</b><span>s1earlylabs</span></span><i>↗</i></a>
       <a class="so" href="https://x.com/spark1early" target="_blank" rel="noopener"><span><b>X</b><span>@spark1early</span></span><i>↗</i></a>
       <a class="so" href="https://x.com/YasukeHZ" target="_blank" rel="noopener"><span><b>X · HazeKazeX</b><span>@YasukeHZ</span></span><i>↗</i></a>
       <a class="so" href="https://yapit.app/profile/spark1early" target="_blank" rel="noopener"><span><b>YapIt</b><span>@spark1early</span></span><i>↗</i></a>
       <a class="so" href="/store/"><span><b>S1EL Store</b><span>s1earlylabs.com/store</span></span><i>↗</i></a>
-      <a class="so" href="mailto:bspear.music@gmail.com"><span><b>Email</b><span>bspear.music@gmail.com</span></span><i>↗</i></a>
+      <a class="so" href="mailto:spark1earlyproduction@gmail.com"><span><b>Email</b><span>spark1earlyproduction@gmail.com</span></span><i>↗</i></a>
     </div>
   </div>
 </section>
