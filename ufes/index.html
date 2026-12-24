@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UFES: Downtown</title>
+<meta name="claude:search" content="UFES, Urban Faction Extraction Shooter: a playable third-person shooter in a dusk city block, compiled from C++ to WebAssembly. Create a character, gear up in an armory, steal a car, restock Arcade Comics, dodge a scanner drone and extract with the loot. Touch, mouse and gamepad controls.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--ink:#0d1416;--paper:#eef0ea;--mint:#5cf0c8;--gold:#ffc860}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:600 18px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;left:0;top:0;transform-origin:0 0;background:#0d1416}#canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:none}#pad{position:absolute;inset:0;touch-action:none;display:none}
+#boot{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(8%,env(safe-area-inset-left));background:linear-gradient(100deg,#0d1416 30%,#3a2a36 75%,#c06a3e 125%)}
+#boot h1{font-size:clamp(56px,20vh,150px);line-height:.9;margin:0}#boot p{margin:.5em 0 1.4em;color:var(--gold);font-size:clamp(18px,4.4vh,30px)}#track{height:8px;width:min(420px,70%);background:#0008;border-radius:4px;overflow:hidden}#fill{height:100%;width:2%;background:var(--mint)}
+#go{display:none;border:0;border-radius:10px;background:var(--mint);color:var(--ink);font:inherit;font-size:26px;padding:14px 40px;min-height:56px;align-self:flex-start;cursor:pointer}#go:focus-visible{outline:3px solid #fff}#msg{margin-top:14px;font-size:18px;color:#a0b0b0;max-width:36em}
+</style></head><body>
+<div id="stage"><canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas><div id="pad"></div>
+<div id="boot"><h1>UFES</h1><p>Urban Faction Extraction Shooter</p><div id="track"><div id="fill"></div></div><button id="go">Play</button><div id="msg">Loading the city</div></div></div>
+<script>
+const $=i=>document.getElementById(i),coarse=matchMedia('(pointer:coarse)').matches||/[?&]touch/.test(location.search),st=$('stage');let rot=false,k=1,ready=false;
+function size(){const w=innerWidth,h=innerHeight;rot=coarse&&h>w;const W=rot?h:w,H=rot?w:h;st.style.width=W+'px';st.style.height=H+'px';st.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';k=Math.min(devicePixelRatio||1,coarse?2:1.5,1080/H);const c=getComputedStyle(probe),n=x=>parseFloat(c[x])||0,H7=720/H;const L=rot?n('paddingTop'):n('paddingLeft'),R=rot?n('paddingBottom'):n('paddingRight');return{w:Math.round(W*k),h:Math.round(H*k),l:L*H7,r:R*H7,b:(rot?n('paddingLeft'):n('paddingBottom'))*H7}}
+const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(probe);
+const s0=size();let last='';function apply(){const s=size(),q=JSON.stringify(s);if(ready&&q!==last){last=q;Module._ufes_size(s.w,s.h,s.l,s.r,s.b)}}
+addEventListener('resize',()=>setTimeout(apply,120));addEventListener('orientationchange',()=>setTimeout(apply,300));document.addEventListener('visibilitychange',()=>{if(document.hidden&&ready)Module._ufes_pause()});
+const pad=$('pad');function tch(ph){return e=>{e.preventDefault();if(!ready)return;for(const t of e.changedTouches){let x=t.clientX,y=t.clientY;if(rot){const a=y;y=innerWidth-x;x=a}Module._ufes_touch(ph,t.identifier&0x3fffffff,x*k,y*k)}}}
+pad.addEventListener('touchstart',tch(0),{passive:false});pad.addEventListener('touchmove',tch(1),{passive:false});pad.addEventListener('touchend',tch(2),{passive:false});pad.addEventListener('touchcancel',tch(2),{passive:false});
+if(coarse&&!('ontouchstart'in window)){let d=0;const f=(p,e)=>Module._ufes_touch(p,1,e.clientX*k,e.clientY*k);pad.onmousedown=e=>{d=1;f(0,e)};pad.onmousemove=e=>d&&f(1,e);pad.onmouseup=e=>{d=0;f(2,e)}}
+const fail=t=>{$('msg').textContent=t;$('track').style.display='none'};
+var Module={canvas:$('canvas'),startW:s0.w,startH:s0.h,isTouch:coarse?1:0,print(){},printErr(t){console.warn(t)},onAbort(){fail('The game stopped. Reload the page to start again.')},setStatus(){},
+ instantiateWasm(imp,cb){(async()=>{const r=await fetch('ufes.wasm');if(!r.ok)throw Error('download failed');const tot=+r.headers.get('content-length')||1165435,rd=r.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('fill').style.width=Math.min(96,n/tot*96)+'%'}const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length}$('msg').textContent='Building the block';await new Promise(r=>setTimeout(r,30));const m=await WebAssembly.instantiate(b,imp);cb(m.instance,m.module)})().catch(e=>fail('The game could not load here ('+e.message+').'));return{}},
+ onReady(){ready=true;$('track').style.display='none';$('go').style.display='block';$('msg').textContent=coarse?'Hold your phone sideways. Headphones recommended.':'Click to play. Escape pauses.';$('go').focus();apply()}};
+$('go').onclick=()=>{$('boot').style.display='none';if(coarse){pad.style.display='block';try{const f=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});f&&f.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}else $('canvas').focus();setTimeout(apply,400)};
+const gl=document.createElement('canvas').getContext('webgl2');if(!gl)fail('This browser has no WebGL 2, which the game needs.');else{const s=document.createElement('script');s.src='ufes.js';s.onerror=()=>fail('The game files could not be reached.');document.body.appendChild(s)}
+</script></body></html>
