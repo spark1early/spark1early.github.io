@@ -1,0 +1,20 @@
+ADD THE GAME "UFES" TO MY WEBSITE
+
+UFES (Urban Faction Extraction Shooter) is my own browser game, by S1 Early Labs.
+The attached zip has a folder named "ufes" holding three files: index.html, ufes.js, ufes.wasm.
+
+1. Upload the whole "ufes" folder to the site so the game opens at /ufes/
+   Keep the three files together and do not rename or edit them.
+2. The host must serve .wasm files as application/wasm. No server code, database or keys are needed.
+3. Add a section to my landing page, in the site's existing style:
+   Title: UFES: Urban Faction Extraction Shooter
+   Text: Take the job, load the car, get it across town and get out. A third-person extraction shooter set in a compressed Boston. Free in your browser, on phone or computer. Early build.
+   Button: Play now  ->  /ufes/
+4. Open the game as its own full page. Do not embed it in a small frame, because phones need the whole screen.
+5. If the site sets a Content-Security-Policy, /ufes/ needs script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'.
+6. Before going live, open /ufes/ on a phone and on a computer. Check the title screen appears, a raid starts, and progress is still there after a reload.
+7. Show me the finished page before making it public.
+
+Progress is saved in each player's own browser. On the website it plays solo.
+Online play needs the separate server (UFES-server.zip). Once that is up, add a second button, "Play online with friends", that links to the server's https address.
+To update later, replace the three files in "ufes" with newer ones. Players keep their progress.
